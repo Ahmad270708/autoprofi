@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>АВТОПРОФИ — СТО, Шиномонтаж и Автозапчасти</title>
+
+  <!-- Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ==================== THEME VARIABLES (LIGHT & DARK) ==================== */
+    :root,
+    [data-theme="light"] {
+      --bg-page: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-surface-alt: #F1F5F9;
+      --bg-glass: rgba(255, 255, 255, 0.88);
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --text-subtle: #64748B;
+      --border-color: #E2E8F0;
+      --accent: #DC2626;
+      --accent-hover: #B91C1C;
+      --accent-soft: rgba(220, 38, 38, 0.1);
+      --shadow-card: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+      --shadow-float: 0 20px 40px -10px rgba(15, 23, 42, 0.18);
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0B0F19;
+      --bg-surface: #131A2A;
+      --bg-surface-alt: #1C2538;
+      --bg-glass: rgba(19, 26, 42, 0.82);
+      --text-main: #F8FAFC;
+      --text-muted: #CBD5E1;
+      --text-subtle: #94A3B8;
+      --border-color: rgba(148, 163, 184, 0.16);
+      --accent: #EF4444;
+      --accent-hover: #DC2626;
+      --accent-soft: rgba(239, 68, 68, 0.16);
+      --shadow-card: 0 8px 30px -4px rgba(0, 0, 0, 0.45);
+      --shadow-float: 0 20px 50px -10px rgba(0, 0, 0, 0.7);
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    .surface {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-card);
+      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .surface-alt {
+      background-color: var(--bg-surface-alt);
+      border: 1px solid var(--border-color);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .glass-header {
+      background-color: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    [data-theme="dark"] .glass-card {
+      background: rgba(19, 26, 42, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .text-main { color: var(--text-main); }
+    .text-muted { color: var(--text-muted); }
+    .text-subtle { color: var(--text-subtle); }
+    .border-theme { border-color: var(--border-color); }
+
+    .btn-accent {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .btn-accent:hover {
+      background-color: var(--accent-hover);
+      box-shadow: 0 8px 24px -4px rgba(220, 38, 38, 0.45);
+    }
+    .btn-accent:active { transform: scale(0.98); }
+
+    .input-theme {
+      background-color: var(--bg-surface-alt);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .input-theme:focus {
+      outline: none;
+      border-color: var(--accent);
+      background-color: var(--bg-surface);
+    }
+    .input-theme::placeholder {
+      color: var(--text-subtle);
+    }
+
+    /* Hide scrollbar for horizontal pills */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Hero background with fallback gradient */
+    .hero-bg {
+      background-color: #0B0F19;
+      background-image: linear-gradient(135deg, #0B0F19 0%, #1E293B 50%, #450A0A 100%);
+    }
+
+    /* Smooth animations */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .anim-fade { animation: fadeSlideUp 0.25s ease-out forwards; }
+
+    @keyframes slideInRight {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+    .anim-drawer { animation: slideInRight 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  </style>
+</head>
+<body class="font-sans antialiased">
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="sticky top-0 z-40 glass-header">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2.5 shrink-0 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#DC2626] to-[#991B1B] flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="3" />
+            <path d="M12 3v3M12 18v3M3 12h3M18 12h3" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="block text-base sm:text-lg font-black tracking-tight text-main">АВТО<span class="text-[#DC2626]">ПРОФИ</span></span>
+          <span class="block text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-subtle">СТО • Шиномонтаж • Запчасти</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-muted">
+        <a href="#services" class="hover:text-[#DC2626] transition-colors">Направления</a>
+        <a href="#calculator" onclick="switchCalcTab('tire')" class="hover:text-[#DC2626] transition-colors">Калькулятор</a>
+        <a href="#catalog" class="hover:text-[#DC2626] transition-colors">Запчасти</a>
+        <a href="#gallery" class="hover:text-[#DC2626] transition-colors">Наши боксы</a>
+        <a href="#contacts" class="hover:text-[#DC2626] transition-colors">Контакты</a>
+      </nav>
+
+      <!-- Right Actions: Theme Switcher + Cart Drawer Button -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Light/Dark Theme Toggle -->
+        <button
+          id="themeToggleBtn"
+          type="button"
+          onclick="toggleTheme()"
+          class="w-10 h-10 rounded-xl surface-alt flex items-center justify-center text-lg hover:border-[#DC2626] active:scale-95 transition-all"
+          title="Переключить светлую/тёмную тему"
+          aria-label="Переключить тему"
+        >
+          <span id="themeIcon">🌙</span>
+        </button>
+
+        <!-- Cart / Booking Drawer Trigger -->
+        <button
+          type="button"
+          onclick="openCartDrawer()"
+          class="flex items-center gap-2 px-3 sm:px-4 py-2.5 rounded-xl btn-accent text-xs sm:text-sm font-bold shadow-sm"
+          aria-label="Открыть корзину и бронь"
+        >
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span class="hidden sm:inline">Бронь</span>
+          <span id="cartCountBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-white text-[#DC2626] font-mono text-xs font-extrabold">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== FULL-SCREEN HERO BANNER WITH REAL PHOTO ==================== -->
+  <section class="relative hero-bg overflow-hidden">
+    <!-- Real Unsplash Photo -->
+    <img
+      src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1920&q=85"
+      alt="Автосервис и шиномонтаж АВТОПРОФИ"
+      onerror="this.style.display='none'"
+      class="absolute inset-0 w-full h-full object-cover object-center opacity-55"
+    />
+    <!-- Deep Atmospheric Gradient Overlay -->
+    <div class="absolute inset-0 bg-gradient-to-r from-[#0B0F19]/95 via-[#0B0F19]/80 to-[#0B0F19]/45"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-[#0B0F19]/90 via-transparent to-transparent"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-28">
+      <div class="max-w-3xl">
+        <!-- Live Status Badge -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-semibold text-white mb-6">
+          <span class="relative flex h-2.5 w-2.5 shrink-0">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+          </span>
+          <span>Сегодня открыто до 21:00 • Свободные подъёмники • Запись в Telegram и MAX</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.08]">
+          Профессиональный <span class="text-[#EF4444]">автосервис</span>, шиномонтаж и запчасти
+        </h1>
+
+        <p class="mt-5 text-base sm:text-lg text-slate-300 font-medium max-w-2xl leading-relaxed">
+          Честный расчёт стоимости за 30 секунд. Собственный склад на 4 500+ позиций, балансировка до R22 и мгновенная запись без очередей.
+        </p>
+
+        <!-- Primary CTA Buttons -->
+        <div class="mt-8 flex flex-col sm:flex-row gap-3.5">
+          <a
+            href="#calculator"
+            class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl btn-accent font-bold text-base shadow-lg"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="4" y="2" width="16" height="20" rx="2" />
+              <line x1="8" y1="6" x2="16" y2="6" />
+              <line x1="8" y1="11" x2="8.01" y2="11" />
+              <line x1="12" y1="11" x2="12.01" y2="11" />
+              <line x1="16" y1="11" x2="16.01" y2="11" />
+            </svg>
+            Рассчитать стоимость
+          </a>
+
+          <a
+            href="#catalog"
+            class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white font-bold text-base transition-all"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            Подобрать запчасти
+          </a>
+        </div>
+
+        <!-- Advantages Strip -->
+        <div class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div class="flex items-center gap-3.5 p-4 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 text-white">
+            <div class="w-11 h-11 rounded-xl bg-[#EF4444]/20 text-[#EF4444] flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+              </svg>
+            </div>
+            <div>
+              <div class="font-mono font-bold text-base">4 500+ деталей</div>
+              <div class="text-xs text-slate-300">Свой склад при СТО</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3.5 p-4 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 text-white">
+            <div class="w-11 h-11 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+            </div>
+            <div>
+              <div class="font-mono font-bold text-base">Гарантия 1 год</div>
+              <div class="text-xs text-slate-300">На работы и запчасти</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3.5 p-4 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 text-white">
+            <div class="w-11 h-11 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </div>
+            <div>
+              <div class="font-mono font-bold text-base">Подбор за 3 мин</div>
+              <div class="text-xs text-slate-300">По VIN в Telegram / MAX</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CORE SERVICES WITH PHOTO CARDS ==================== -->
+  <section id="services" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-widest text-[#DC2626]">Услуги автоцентра</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-main mt-1">Основные направления</h2>
+      </div>
+      <p class="text-sm text-muted max-w-md">Современное оборудование, сертифицированные мастера и прозрачный прайс до начала работ.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <!-- Card 1 -->
+      <a href="#calculator" onclick="switchCalcTab('tire')" class="group relative h-64 rounded-2xl overflow-hidden shadow-md block bg-slate-900">
+        <img
+          src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=800&q=80"
+          alt="Шиномонтаж и балансировка"
+          onerror="this.style.display='none'"
+          class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0B0F19]/95 via-[#0B0F19]/40 to-transparent"></div>
+        <div class="absolute bottom-0 left-0 right-0 p-5">
+          <span class="inline-block px-2.5 py-1 rounded-lg bg-[#DC2626] text-white font-mono text-[11px] font-bold mb-2">от 1 900 ₽</span>
+          <h3 class="text-lg font-extrabold text-white leading-snug">Шиномонтаж и балансировка</h3>
+          <p class="text-xs text-slate-300 mt-1">Переобувка R13–R22, ремонт проколов, сезонное хранение</p>
+        </div>
+      </a>
+
+      <!-- Card 2 -->
+      <a href="#calculator" onclick="switchCalcTab('service')" class="group relative h-64 rounded-2xl overflow-hidden shadow-md block bg-slate-900">
+        <img
+          src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=800&q=80"
+          alt="Плановое ТО и замена масел"
+          onerror="this.style.display='none'"
+          class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0B0F19]/95 via-[#0B0F19]/40 to-transparent"></div>
+        <div class="absolute bottom-0 left-0 right-0 p-5">
+          <span class="inline-block px-2.5 py-1 rounded-lg bg-[#DC2626] text-white font-mono text-[11px] font-bold mb-2">от 1 500 ₽</span>
+          <h3 class="text-lg font-extrabold text-white leading-snug">Плановое ТО и замена масел</h3>
+          <p class="text-xs text-slate-300 mt-1">ДВС, АКПП, фильтры, свечи и технические жидкости</p>
+        </div>
+      </a>
+
+      <!-- Card 3 -->
+      <a href="#calculator" onclick="switchCalcTab('service')" class="group relative h-64 rounded-2xl overflow-hidden shadow-md block bg-slate-900">
+        <img
+          src="https://images.unsplash.com/photo-1625047509168-a7026f36de04?auto=format&fit=crop&w=800&q=80"
+          alt="Ремонт ходовой и тормозов"
+          onerror="this.style.display='none'"
+          class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0B0F19]/95 via-[#0B0F19]/40 to-transparent"></div>
+        <div class="absolute bottom-0 left-0 right-0 p-5">
+          <span class="inline-block px-2.5 py-1 rounded-lg bg-[#DC2626] text-white font-mono text-[11px] font-bold mb-2">от 1 200 ₽</span>
+          <h3 class="text-lg font-extrabold text-white leading-snug">Ремонт ходовой и тормозов</h3>
+          <p class="text-xs text-slate-300 mt-1">Колодки, диски, амортизаторы, рычаги и 3D сход-развал</p>
+        </div>
+      </a>
+
+      <!-- Card 4 -->
+      <a href="#calculator" onclick="switchCalcTab('service')" class="group relative h-64 rounded-2xl overflow-hidden shadow-md block bg-slate-900">
+        <img
+          src="https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?auto=format&fit=crop&w=800&q=80"
+          alt="Компьютерная диагностика"
+          onerror="this.style.display='none'"
+          class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0B0F19]/95 via-[#0B0F19]/40 to-transparent"></div>
+        <div class="absolute bottom-0 left-0 right-0 p-5">
+          <span class="inline-block px-2.5 py-1 rounded-lg bg-[#DC2626] text-white font-mono text-[11px] font-bold mb-2">от 1 000 ₽</span>
+          <h3 class="text-lg font-extrabold text-white leading-snug">Компьютерная диагностика</h3>
+          <p class="text-xs text-slate-300 mt-1">Сканирование ЭБУ, поиск ошибок, автоэлектрика</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ==================== DUAL INTERACTIVE CALCULATOR ==================== -->
+  <section id="calculator" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-20">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-widest text-[#DC2626]">Онлайн-расчёт</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-main mt-1">Калькулятор стоимости</h2>
+      </div>
+      <p class="text-sm text-muted">Выберите параметры — цена пересчитается мгновенно</p>
+    </div>
+
+    <div class="surface glass-card rounded-3xl overflow-hidden">
+      <!-- Dual Tabs -->
+      <div class="grid grid-cols-2 p-2 gap-2 surface-alt border-b border-theme">
+        <button
+          id="tabBtnTire"
+          type="button"
+          onclick="switchCalcTab('tire')"
+          class="py-3.5 px-3 sm:px-5 rounded-2xl text-xs sm:text-base font-extrabold transition-all flex items-center justify-center gap-2 btn-accent shadow-sm"
+        >
+          <span>Шиномонтаж и балансировка</span>
+        </button>
+
+        <button
+          id="tabBtnService"
+          type="button"
+          onclick="switchCalcTab('service')"
+          class="py-3.5 px-3 sm:px-5 rounded-2xl text-xs sm:text-base font-extrabold transition-all flex items-center justify-center gap-2 text-muted hover:text-main"
+        >
+          <span>ТО и Ремонт</span>
+        </button>
+      </div>
+
+      <!-- TAB 1: TIRE FITTING -->
+      <div id="tabPanelTire" class="p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-8 space-y-6">
+          <!-- Vehicle Type -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-subtle mb-2.5">1. Тип автомобиля</label>
+            <div class="grid grid-cols-2 gap-3">
+              <button type="button" id="tireVehSedan" onclick="setTireVehicle('sedan')" class="p-4 rounded-2xl border-2 border-[#DC2626] bg-[#DC2626]/10 text-left transition-all">
+                <div class="font-extrabold text-sm sm:text-base text-main">Легковой</div>
+                <div class="text-xs text-muted mt-0.5">Седан, хэтчбек, универсал</div>
+              </button>
+              <button type="button" id="tireVehSuv" onclick="setTireVehicle('suv')" class="p-4 rounded-2xl border border-theme surface-alt text-left hover:border-[#DC2626] transition-all">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-extrabold text-sm sm:text-base text-main">Кроссовер / Джип</span>
+                  <span class="px-2 py-0.5 rounded-md bg-[#DC2626]/15 text-[#DC2626] font-mono text-[11px] font-bold">+20%</span>
+                </div>
+                <div class="text-xs text-muted mt-0.5">Внедорожник, паркетник</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Wheel Radius -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-subtle mb-2.5">2. Радиус колёс (R)</label>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <button type="button" onclick="setTireRadius('R13-R14')" id="rad_R13-R14" class="radius-btn py-3.5 px-3 rounded-xl border border-theme surface-alt font-mono font-bold text-sm text-main hover:border-[#DC2626] transition-all">R13–R14</button>
+              <button type="button" onclick="setTireRadius('R15-R16')" id="rad_R15-R16" class="radius-btn py-3.5 px-3 rounded-xl border-2 border-[#DC2626] bg-[#DC2626]/10 font-mono font-bold text-sm text-main transition-all">R15–R16</button>
+              <button type="button" onclick="setTireRadius('R17-R18')" id="rad_R17-R18" class="radius-btn py-3.5 px-3 rounded-xl border border-theme surface-alt font-mono font-bold text-sm text-main hover:border-[#DC2626] transition-all">R17–R18</button>
+              <button type="button" onclick="setTireRadius('R19-R20+')" id="rad_R19-R20+" class="radius-btn py-3.5 px-3 rounded-xl border border-theme surface-alt font-mono font-bold text-sm text-main hover:border-[#DC2626] transition-all">R19–R20+</button>
+            </div>
+          </div>
+
+          <!-- Services -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-subtle mb-2.5">3. Виды работ</label>
+            <label class="flex items-start justify-between gap-4 p-4 rounded-2xl border-2 border-[#DC2626] bg-[#DC2626]/5 cursor-pointer mb-3">
+              <div class="flex items-start gap-3">
+                <input type="checkbox" id="tireComplexToggle" checked onchange="calculateTirePrice()" class="mt-1 w-5 h-5 accent-[#DC2626] cursor-pointer" />
+                <div>
+                  <div class="font-extrabold text-sm sm:text-base text-main">Комплексная переобувка (4 колеса)</div>
+                  <div class="text-xs text-muted mt-0.5">Снятие/установка, демонтаж/монтаж, балансировка, грузики</div>
+                </div>
+              </div>
+              <span id="tireComplexPriceTag" class="font-mono font-extrabold text-sm text-[#DC2626] shrink-0">2 400 ₽</span>
+            </label>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label class="flex items-center justify-between gap-2 p-3.5 rounded-xl surface-alt cursor-pointer hover:border-[#DC2626] transition-colors">
+                <span class="flex items-center gap-2.5 text-sm font-semibold text-main">
+                  <input type="checkbox" class="tire-extra w-4 h-4 accent-[#DC2626]" data-name="Балансировка 1 колеса" data-price="350" onchange="calculateTirePrice()" />
+                  Балансировка 1 колеса
+                </span>
+                <span class="font-mono text-xs font-bold text-muted">+350 ₽</span>
+              </label>
+
+              <label class="flex items-center justify-between gap-2 p-3.5 rounded-xl surface-alt cursor-pointer hover:border-[#DC2626] transition-colors">
+                <span class="flex items-center gap-2.5 text-sm font-semibold text-main">
+                  <input type="checkbox" class="tire-extra w-4 h-4 accent-[#DC2626]" data-name="Ремонт прокола / жгут" data-price="450" onchange="calculateTirePrice()" />
+                  Ремонт прокола / жгут
+                </span>
+                <span class="font-mono text-xs font-bold text-muted">+450 ₽</span>
+              </label>
+
+              <label class="flex items-center justify-between gap-2 p-3.5 rounded-xl surface-alt cursor-pointer hover:border-[#DC2626] transition-colors">
+                <span class="flex items-center gap-2.5 text-sm font-semibold text-main">
+                  <input type="checkbox" class="tire-extra w-4 h-4 accent-[#DC2626]" data-name="Ремонт бокового пореза" data-price="1200" onchange="calculateTirePrice()" />
+                  Ремонт бокового пореза
+                </span>
+                <span class="font-mono text-xs font-bold text-muted">+1 200 ₽</span>
+              </label>
+
+              <label class="flex items-center justify-between gap-2 p-3.5 rounded-xl surface-alt cursor-pointer hover:border-[#DC2626] transition-colors">
+                <span class="flex items-center gap-2.5 text-sm font-semibold text-main">
+                  <input type="checkbox" class="tire-extra w-4 h-4 accent-[#DC2626]" data-name="Замена вентиля (1 шт)" data-price="150" onchange="calculateTirePrice()" />
+                  Замена вентиля (1 шт)
+                </span>
+                <span class="font-mono text-xs font-bold text-muted">+150 ₽</span>
+              </label>
+
+              <label class="sm:col-span-2 flex items-center justify-between gap-2 p-3.5 rounded-xl surface-alt cursor-pointer hover:border-[#DC2626] transition-colors">
+                <span class="flex items-center gap-2.5 text-sm font-semibold text-main">
+                  <input type="checkbox" class="tire-extra w-4 h-4 accent-[#DC2626]" data-name="Сезонное хранение комплекта (6 мес)" data-price="2500" onchange="calculateTirePrice()" />
+                  Сезонное хранение комплекта (6 мес)
+                </span>
+                <span class="font-mono text-xs font-bold text-muted">+2 500 ₽</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tire Summary -->
+        <div class="lg:col-span-4 surface-alt rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-subtle">Ваш расчёт</div>
+            <div id="tireSummaryText" class="mt-2 text-sm font-semibold text-main leading-relaxed">
+              Легковой • R15–R16 • Комплексная переобувка (4 колеса)
+            </div>
+            <div class="mt-6 pt-5 border-t border-theme">
+              <div class="text-xs font-semibold text-subtle">Итого к оплате:</div>
+              <div id="tireTotalDisplay" class="font-mono text-4xl font-black text-main mt-1">2 400 ₽</div>
+              <div class="text-xs text-emerald-500 font-bold mt-2 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                Время выполнения: ~35 минут
+              </div>
+            </div>
+          </div>
+
+          <button type="button" onclick="bookWithEstimate('tire')" class="mt-6 w-full py-4 px-5 rounded-xl btn-accent font-extrabold text-sm sm:text-base shadow-md">
+            Записаться с этим расчётом
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 2: MAINTENANCE & REPAIR -->
+      <div id="tabPanelService" class="hidden p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-8 space-y-6">
+          <!-- Vehicle Class -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-subtle mb-2.5">1. Класс автомобиля</label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <button type="button" onclick="setServiceClass('sedan')" id="srvClass_sedan" class="srv-class-btn p-3.5 rounded-xl border-2 border-[#DC2626] bg-[#DC2626]/10 text-left transition-all">
+                <div class="font-extrabold text-sm text-main">Седан</div>
+                <div class="text-xs text-muted">Базовый тариф</div>
+              </button>
+              <button type="button" onclick="setServiceClass('crossover')" id="srvClass_crossover" class="srv-class-btn p-3.5 rounded-xl border border-theme surface-alt hover:border-[#DC2626] text-left transition-all">
+                <div class="flex items-center justify-between">
+                  <span class="font-extrabold text-sm text-main">Кроссовер</span>
+                  <span class="font-mono text-[11px] font-bold text-[#DC2626] bg-[#DC2626]/15 px-1.5 py-0.5 rounded">+15%</span>
+                </div>
+                <div class="text-xs text-muted">SUV / 4x4</div>
+              </button>
+              <button type="button" onclick="setServiceClass('commercial')" id="srvClass_commercial" class="srv-class-btn p-3.5 rounded-xl border border-theme surface-alt hover:border-[#DC2626] text-left transition-all">
+                <div class="flex items-center justify-between">
+                  <span class="font-extrabold text-sm text-main">Коммерческий</span>
+                  <span class="font-mono text-[11px] font-bold text-[#DC2626] bg-[#DC2626]/15 px-1.5 py-0.5 rounded">+30%</span>
+                </div>
+                <div class="text-xs text-muted">Фургоны, бусы</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Service Checkboxes -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-subtle mb-2.5">2. Выберите работы</label>
+            <div class="space-y-2.5">
+              <label class="flex items-center justify-between gap-3 p-4 rounded-xl surface-alt cursor-pointer hover:border-[#DC2626] transition-colors">
+                <span class="flex items-center gap-3 text-sm sm:text-base font-bold text-main">
+                  <input type="checkbox" class="srv-item w-5 h-5 accent-[#DC2626]" data-name="Компьютерная диагностика" data-base="1000" onchange="calculateServicePrice()" />
+                  Компьютерная диагностика
+                </span>
+                <span class="srv-price-tag font-mono text-sm font-bold text-muted" data-base="1000">1 000 ₽</span>
+              </label>
+
+              <label class="flex items-center justify-between gap-3 p-4 rounded-xl surface-alt cursor-pointer hover:border-[#DC2626] transition-colors">
+                <span class="flex items-center gap-3 text-sm sm:text-base font-bold text-main">
+                  <input type="checkbox" class="srv-item w-5 h-5 accent-[#DC2626]" checked data-name="Замена масла ДВС и фильтров" data-base="1500" onchange="calculateServicePrice()" />
+                  Замена масла ДВС и фильтров
+                </span>
+                <span class="srv-price-tag font-mono text-sm font-bold text-muted" data-base="1500">1 500 ₽</span>
+              </label>
+
+              <label class="flex items-center justify-between gap-3 p-4 rounded-xl surface-alt cursor-pointer hover:border-[#DC2626] transition-colors">
+                <span class="flex items-center gap-3 text-sm sm:text-base font-bold text-main">
+                  <input type="checkbox" class="srv-item w-5 h-5 accent-[#DC2626]" data-name="Замена тормозных колодок (ось)" data-base="2000" onchange="calculateServicePrice()" />
+                  Замена тормозных колодок (ось)
+                </span>
+                <span class="srv-price-tag font-mono text-sm font-bold text-muted" data-base="2000">2 000 ₽</span>
+              </label>
+
+              <label class="flex items-center justify-between gap-3 p-4 rounded-xl surface-alt cursor-pointer hover:border-[#DC2626] transition-colors">
+                <span class="flex items-center gap-3 text-sm sm:text-base font-bold text-main">
+                  <input type="checkbox" class="srv-item w-5 h-5 accent-[#DC2626]" data-name="Диагностика ходовой части" data-base="1200" onchange="calculateServicePrice()" />
+                  Диагностика ходовой части
+                </span>
+                <span class="srv-price-tag font-mono text-sm font-bold text-muted" data-base="1200">1 200 ₽</span>
+              </label>
+
+              <label class="flex items-center justify-between gap-3 p-4 rounded-xl surface-alt cursor-pointer hover:border-[#DC2626] transition-colors">
+                <span class="flex items-center gap-3 text-sm sm:text-base font-bold text-main">
+                  <input type="checkbox" class="srv-item w-5 h-5 accent-[#DC2626]" data-name="Замена ремня / цепи ГРМ" data-base="7500" onchange="calculateServicePrice()" />
+                  Замена ремня / цепи ГРМ
+                </span>
+                <span class="srv-price-tag font-mono text-sm font-bold text-muted" data-base="7500">7 500 ₽</span>
+              </label>
+
+              <label class="flex items-center justify-between gap-3 p-4 rounded-xl surface-alt cursor-pointer hover:border-[#DC2626] transition-colors">
+                <span class="flex items-center gap-3 text-sm sm:text-base font-bold text-main">
+                  <input type="checkbox" class="srv-item w-5 h-5 accent-[#DC2626]" data-name="Сход-развал 3D (одна ось)" data-base="2200" onchange="calculateServicePrice()" />
+                  Сход-развал 3D
+                </span>
+                <span class="srv-price-tag font-mono text-sm font-bold text-muted" data-base="2200">2 200 ₽</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service Summary -->
+        <div class="lg:col-span-4 surface-alt rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-subtle">Расчёт по ТО и ремонту</div>
+            <div id="serviceSummaryText" class="mt-2 text-sm font-semibold text-main leading-relaxed">
+              Седан • Замена масла ДВС и фильтров
+            </div>
+            <div class="mt-6 pt-5 border-t border-theme">
+              <div class="text-xs font-semibold text-subtle">Стоимость работ:</div>
+              <div id="serviceTotalDisplay" class="font-mono text-4xl font-black text-main mt-1">1 500 ₽</div>
+              <div class="text-xs text-muted mt-2">Расходники можно сразу добавить из каталога ниже</div>
+            </div>
+          </div>
+
+          <button type="button" onclick="bookWithEstimate('service')" class="mt-6 w-full py-4 px-5 rounded-xl btn-accent font-extrabold text-sm sm:text-base shadow-md">
+            Записаться с этим расчётом
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== AUTO PARTS STORE (1C / EXCEL SYNC) ==================== -->
+  <section id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-20">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-6">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-widest text-[#DC2626]">Синхронизация с 1С / Excel</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-main mt-1">Магазин автозапчастей</h2>
+      </div>
+      <p class="text-sm text-muted">Актуальные остатки склада • Бронь без предоплаты</p>
+    </div>
+
+    <!-- Search + Category Pills -->
+    <div class="surface glass-card rounded-2xl p-4 sm:p-5 mb-6 space-y-4">
+      <div class="relative">
+        <svg class="w-5 h-5 text-subtle absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <input
+          type="text"
+          id="partsSearchInput"
+          oninput="renderParts()"
+          placeholder="Поиск по названию, марке авто (Kia Rio, Polo) или OEM-артикулу..."
+          class="w-full pl-11 pr-4 py-3.5 rounded-xl input-theme text-sm font-medium"
+        />
+      </div>
+
+      <div id="categoryPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <!-- Populated via JS -->
+      </div>
+    </div>
+
+    <!-- Parts Grid -->
+    <div id="partsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+      <!-- Populated via JS -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="partsEmptyState" class="hidden surface rounded-2xl p-10 text-center">
+      <div class="text-base font-extrabold text-main">Ничего не найдено на витрине</div>
+      <p class="text-sm text-muted mt-1">Напишите нашему ИИ-Мастеру — подберём деталь по VIN со склада за 3 минуты.</p>
+      <button type="button" onclick="openChatWidget(); sendQuickReply('Нужен подбор запчасти по VIN');" class="mt-4 px-5 py-2.5 rounded-xl btn-accent text-sm font-bold">
+        Подобрать по VIN
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== PHOTO GALLERY: OUR BAYS & WORK ==================== -->
+  <section id="gallery" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-20">
+    <div class="mb-8">
+      <span class="text-xs font-extrabold uppercase tracking-widest text-[#DC2626]">Реальный сервис</span>
+      <h2 class="text-2xl sm:text-4xl font-black text-main mt-1">Наши боксы и работы</h2>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="surface rounded-2xl overflow-hidden group">
+        <div class="relative h-48 bg-slate-900 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1615906655593-ad0386982a0f?auto=format&fit=crop&w=700&q=80" alt="Замена тормозных дисков" onerror="this.style.display='none'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-sm text-white font-mono text-[11px] font-bold">⏱ 50 мин</span>
+        </div>
+        <div class="p-4">
+          <div class="font-bold text-sm text-main">Замена дисков и колодок</div>
+          <div class="text-xs text-muted mt-1">Обслуживание суппортов, смазка направляющих</div>
+        </div>
+      </div>
+
+      <div class="surface rounded-2xl overflow-hidden group">
+        <div class="relative h-48 bg-slate-900 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1504222490345-c075b6008014?auto=format&fit=crop&w=700&q=80" alt="Диагностика двигателя" onerror="this.style.display='none'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-sm text-white font-mono text-[11px] font-bold">⏱ 40 мин</span>
+        </div>
+        <div class="p-4">
+          <div class="font-bold text-sm text-main">Комплексное ТО двигателя</div>
+          <div class="text-xs text-muted mt-1">Замена масла, фильтров и свечей зажигания</div>
+        </div>
+      </div>
+
+      <div class="surface rounded-2xl overflow-hidden group">
+        <div class="relative h-48 bg-slate-900 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1578844251758-2f71da64c96f?auto=format&fit=crop&w=700&q=80" alt="Сезонный шиномонтаж" onerror="this.style.display='none'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-sm text-white font-mono text-[11px] font-bold">⏱ 30 мин</span>
+        </div>
+        <div class="p-4">
+          <div class="font-bold text-sm text-main">Сезонный шиномонтаж R18</div>
+          <div class="text-xs text-muted mt-1">Точная балансировка, протяжка динамоключом</div>
+        </div>
+      </div>
+
+      <div class="surface rounded-2xl overflow-hidden group">
+        <div class="relative h-48 bg-slate-900 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1632823471565-1ecdf5c6d7f7?auto=format&fit=crop&w=700&q=80" alt="Ремонт подвески на подъёмнике" onerror="this.style.display='none'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-sm text-white font-mono text-[11px] font-bold">⏱ 1.5 часа</span>
+        </div>
+        <div class="p-4">
+          <div class="font-bold text-sm text-main">Ремонт ходовой на подъёмнике</div>
+          <div class="text-xs text-muted mt-1">Замена стоек стабилизатора, сайлентблоков</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TELEGRAM & MAX + CONTACTS & QUICK BOOKING ==================== -->
+  <section id="contacts" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Left: Telegram & MAX info + Contacts -->
+      <div class="lg:col-span-6 surface glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#DC2626]/10 text-[#DC2626] text-xs font-extrabold uppercase tracking-wider">
+            Уведомления и управление
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black text-main mt-3">Запись и статусы в Telegram и MAX</h2>
+          <p class="text-sm text-muted mt-2 leading-relaxed">
+            Никаких долгих звонков. Выбирайте удобный мессенджер — российский <strong>MAX</strong> (работает стабильно без VPN) или <strong>Telegram</strong>. Мастер сразу подтвердит время и пришлёт фотоотчёт по готовности авто.
+          </p>
+
+          <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-4 rounded-2xl surface-alt">
+              <div class="text-xs font-bold uppercase text-subtle">Адрес автоцентра</div>
+              <div class="text-sm font-bold text-main mt-1">ул. Промышленная, 42, бокс 1–4</div>
+            </div>
+            <div class="p-4 rounded-2xl surface-alt">
+              <div class="text-xs font-bold uppercase text-subtle">График работы</div>
+              <div class="text-sm font-bold text-main mt-1">Ежедневно с 08:30 до 21:00</div>
+            </div>
+            <div class="p-4 rounded-2xl surface-alt">
+              <div class="text-xs font-bold uppercase text-subtle">Телефон приёмки</div>
+              <div class="text-sm font-mono font-bold text-main mt-1">+7 (978) 555-35-35</div>
+            </div>
+            <div class="p-4 rounded-2xl surface-alt">
+              <div class="text-xs font-bold uppercase text-subtle">Мессенджеры</div>
+              <div class="text-sm font-bold text-[#DC2626] mt-1">Telegram • MAX (24/7)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Quick Booking Form -->
+      <div class="lg:col-span-6 surface glass-card rounded-3xl p-6 sm:p-8">
+        <h3 class="text-xl sm:text-2xl font-black text-main">Быстрая запись на СТО</h3>
+        <p class="text-sm text-muted mt-1">Оставьте контакты — ответим в выбранном мессенджере за 3 минуты</p>
+
+        <form id="quickContactForm" onsubmit="handleQuickBooking(event)" class="mt-5 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block text-xs font-bold text-subtle mb-1">Ваше имя *</label>
+              <input type="text" id="qfName" required placeholder="Александр" class="w-full px-4 py-3 rounded-xl input-theme text-sm font-medium" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-subtle mb-1">Телефон *</label>
+              <input type="tel" id="qfPhone" required placeholder="+7 (999) 000-00-00" class="w-full px-4 py-3 rounded-xl input-theme text-sm font-mono font-medium" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-subtle mb-1">Марка и модель авто (или VIN)</label>
+            <input type="text" id="qfCar" placeholder="Например, Hyundai Solaris 2020" class="w-full px-4 py-3 rounded-xl input-theme text-sm font-medium" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-subtle mb-2">Куда прислать подтверждение?</label>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex items-center justify-center gap-2 p-3 rounded-xl surface-alt cursor-pointer border-2 border-[#DC2626] has-[:checked]:bg-[#DC2626]/10 transition-all">
+                <input type="radio" name="qfMessenger" value="Telegram" checked class="accent-[#DC2626]" />
+                <span class="text-sm font-bold text-main">Telegram</span>
+              </label>
+              <label class="flex items-center justify-center gap-2 p-3 rounded-xl surface-alt cursor-pointer border border-theme has-[:checked]:border-2 has-[:checked]:border-[#DC2626] has-[:checked]:bg-[#DC2626]/10 transition-all">
+                <input type="radio" name="qfMessenger" value="MAX" class="accent-[#DC2626]" />
+                <span class="text-sm font-bold text-main">MAX (РФ)</span>
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-4 rounded-xl btn-accent font-extrabold text-sm sm:text-base shadow-md">
+            Отправить заявку мастеру
+          </button>
+        </form>
+
+        <div id="quickFormSuccess" class="hidden mt-4 p-4 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-sm font-bold text-center">
+          ✅ Заявка отправлена мастеру! Скоро напишем вам в выбранный мессенджер.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-theme py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-subtle">
+      <div class="font-extrabold text-main">АВТО<span class="text-[#DC2626]">ПРОФИ</span> — СТО, Шиномонтаж и Запчасти</div>
+      <div>Демо-стенд системы под ключ • Telegram + MAX + ИИ-Мастер</div>
+    </div>
+  </footer>
+
+  <!-- ==================== SLIDE-OUT CART / BOOKING DRAWER ==================== -->
+  <div id="cartDrawerOverlay" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex justify-end">
+    <div class="w-full max-w-md h-full surface flex flex-col anim-drawer shadow-2xl">
+      <!-- Drawer Header -->
+      <div class="px-5 py-4 border-b border-theme flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-black text-main">Корзина и запись</h3>
+          <p class="text-xs text-subtle">Бронь запчастей и расчёт работ</p>
+        </div>
+        <button type="button" onclick="closeCartDrawer()" class="w-9 h-9 rounded-xl surface-alt flex items-center justify-center text-muted hover:text-main font-bold" aria-label="Закрыть">✕</button>
+      </div>
+
+      <!-- Drawer Content -->
+      <div id="drawerFormView" class="flex-1 overflow-y-auto p-5 space-y-5">
+        <div id="drawerItemsList" class="space-y-3"></div>
+
+        <form id="drawerBookingForm" onsubmit="submitDrawerOrder(event)" class="space-y-3.5 pt-4 border-t border-theme">
+          <div class="text-sm font-extrabold text-main">Оформление брони / записи</div>
+          <input type="text" required placeholder="Ваше имя *" class="w-full px-3.5 py-2.5 rounded-xl input-theme text-sm" />
+          <input type="tel" required placeholder="Телефон (+7...) *" class="w-full px-3.5 py-2.5 rounded-xl input-theme text-sm font-mono" />
+          <input type="text" placeholder="Марка авто / VIN" class="w-full px-3.5 py-2.5 rounded-xl input-theme text-sm" />
+          <select class="w-full px-3.5 py-2.5 rounded-xl input-theme text-sm">
+            <option value="Telegram">Подтвердить в Telegram</option>
+            <option value="MAX">Подтвердить в MAX</option>
+          </select>
+          <button type="submit" class="w-full py-3.5 rounded-xl btn-accent font-extrabold text-sm shadow-md">
+            Подтвердить и отправить мастеру
+          </button>
+        </form>
+      </div>
+
+      <!-- Drawer Success -->
+      <div id="drawerSuccessView" class="hidden flex-1 p-8 flex flex-col items-center justify-center text-center space-y-4">
+        <div class="w-16 h-16 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center text-3xl">✓</div>
+        <h4 class="text-xl font-black text-main">Заявка принята!</h4>
+        <p class="text-sm text-muted">Данные мгновенно переданы мастеру в <strong>Telegram и MAX</strong>. Запчасти зарезервированы за вами на 24 часа.</p>
+        <button type="button" onclick="closeCartDrawer(true)" class="px-6 py-3 rounded-xl btn-accent text-sm font-bold">Готово</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING AI-MASTER 24/7 CHAT WIDGET ==================== -->
+  <button
+    id="chatFloatingBtn"
+    type="button"
+    onclick="toggleChatWidget()"
+    class="fixed bottom-4 right-4 z-40 flex items-center gap-2.5 pl-4 pr-5 py-3.5 rounded-full btn-accent shadow-2xl active:scale-95 transition-all"
+    aria-label="Открыть чат с ИИ-Мастером"
+  >
+    <span class="relative flex h-2.5 w-2.5">
+      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+      <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-white"></span>
+    </span>
+    <span class="text-sm font-extrabold">ИИ-Мастер 24/7</span>
+  </button>
+
+  <div
+    id="chatWindow"
+    class="hidden fixed bottom-20 right-4 z-50 w-[calc(100vw-2rem)] sm:w-[380px] max-h-[76vh] surface rounded-2xl shadow-2xl flex flex-col overflow-hidden anim-fade"
+  >
+    <!-- Chat Header -->
+    <div class="px-4 py-3.5 bg-gradient-to-r from-[#0F172A] to-[#1E293B] text-white flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-[#DC2626] flex items-center justify-center font-black text-sm">ИИ</div>
+        <div>
+          <div class="text-sm font-extrabold leading-tight">ИИ-Мастер АВТОПРОФИ</div>
+          <div class="text-[11px] text-slate-300 flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            Онлайн • Связка с Telegram и MAX
+          </div>
+        </div>
+      </div>
+      <button type="button" onclick="toggleChatWidget()" class="text-slate-300 hover:text-white p-1 font-bold" aria-label="Закрыть чат">✕</button>
+    </div>
+
+    <!-- Chat Messages -->
+    <div id="chatMessages" class="flex-1 p-4 space-y-3 overflow-y-auto min-h-[230px] max-h-[330px]" style="background-color: var(--bg-page);">
+      <div class="flex flex-col items-start">
+        <div class="surface rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-sm text-main max-w-[88%] leading-relaxed">
+          Здравствуйте! Я ИИ-мастер СТО «АВТОПРОФИ». Подскажу цену на шиномонтаж или ремонт, проверю наличие запчастей на складе и запишу на свободный подъёмник. Чем помочь?
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Reply Chips -->
+    <div class="px-3 py-2 border-t border-theme flex gap-1.5 overflow-x-auto no-scrollbar" style="background-color: var(--bg-surface);">
+      <button type="button" onclick="sendQuickReply('Сколько стоит переобуть R16?')" class="shrink-0 px-3 py-1.5 rounded-full surface-alt text-xs font-semibold text-main hover:border-[#DC2626] transition-colors">Сколько стоит переобуть R16?</button>
+      <button type="button" onclick="sendQuickReply('Бьёт руль на скорости')" class="shrink-0 px-3 py-1.5 rounded-full surface-alt text-xs font-semibold text-main hover:border-[#DC2626] transition-colors">Бьёт руль на скорости</button>
+      <button type="button" onclick="sendQuickReply('Нужны колодки на Kia Rio')" class="shrink-0 px-3 py-1.5 rounded-full surface-alt text-xs font-semibold text-main hover:border-[#DC2626] transition-colors">Нужны колодки на Kia Rio</button>
+      <button type="button" onclick="sendQuickReply('Записаться на замену масла')" class="shrink-0 px-3 py-1.5 rounded-full surface-alt text-xs font-semibold text-main hover:border-[#DC2626] transition-colors">Записаться на замену масла</button>
+    </div>
+
+    <!-- Chat Input -->
+    <form onsubmit="handleChatSubmit(event)" class="p-3 border-t border-theme flex items-center gap-2" style="background-color: var(--bg-surface);">
+      <input type="text" id="chatInput" placeholder="Напишите вопрос, VIN или телефон..." class="flex-1 px-3.5 py-2.5 rounded-xl input-theme text-sm" />
+      <button type="submit" class="p-2.5 rounded-xl btn-accent" aria-label="Отправить">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="22" y1="2" x2="11" y2="13" />
+          <polygon points="22 2 15 22 11 13 2 9 22 2" />
+        </svg>
+      </button>
+    </form>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed top-20 right-4 z-50 px-4 py-3 rounded-xl bg-[#0F172A] text-white text-sm font-bold shadow-xl border border-white/10 anim-fade"></div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // ---------- 1. THEME SWITCHER (LIGHT / DARK + localStorage) ----------
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      document.getElementById('themeIcon').textContent = theme === 'dark' ? '☀️' : '🌙';
+      try { localStorage.setItem('avtoprofi_theme', theme); } catch (e) {}
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'light';
+      applyTheme(current === 'light' ? 'dark' : 'light');
+    }
+
+    (function initTheme() {
+      let saved = 'light';
+      try { saved = localStorage.getItem('avtoprofi_theme') || 'light'; } catch (e) {}
+      applyTheme(saved);
+    })();
+
+    // ---------- UTILITIES ----------
+    function formatRub(val) {
+      return Math.round(val).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+    }
+
+    function showToast(text) {
+      const el = document.getElementById('toast');
+      el.textContent = text;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastT);
+      window._toastT = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    // ---------- 2. DUAL CALCULATOR ----------
+    let tireState = { vehicle: 'sedan', radius: 'R15-R16' };
+    const tireBaseComplex = { 'R13-R14': 1900, 'R15-R16': 2400, 'R17-R18': 3100, 'R19-R20+': 3900 };
+
+    let serviceState = { vehicleClass: 'sedan' };
+    const srvMults = {
+      sedan: { mult: 1.0, label: 'Седан' },
+      crossover: { mult: 1.15, label: 'Кроссовер' },
+      commercial: { mult: 1.3, label: 'Коммерческий' },
+    };
+
+    function switchCalcTab(tab) {
+      const bTire = document.getElementById('tabBtnTire');
+      const bSrv = document.getElementById('tabBtnService');
+      const pTire = document.getElementById('tabPanelTire');
+      const pSrv = document.getElementById('tabPanelService');
+
+      if (tab === 'tire') {
+        bTire.className = 'py-3.5 px-3 sm:px-5 rounded-2xl text-xs sm:text-base font-extrabold transition-all flex items-center justify-center gap-2 btn-accent shadow-sm';
+        bSrv.className = 'py-3.5 px-3 sm:px-5 rounded-2xl text-xs sm:text-base font-extrabold transition-all flex items-center justify-center gap-2 text-muted hover:text-main';
+        pTire.classList.remove('hidden');
+        pSrv.classList.add('hidden');
+      } else {
+        bSrv.className = 'py-3.5 px-3 sm:px-5 rounded-2xl text-xs sm:text-base font-extrabold transition-all flex items-center justify-center gap-2 btn-accent shadow-sm';
+        bTire.className = 'py-3.5 px-3 sm:px-5 rounded-2xl text-xs sm:text-base font-extrabold transition-all flex items-center justify-center gap-2 text-muted hover:text-main';
+        pSrv.classList.remove('hidden');
+        pTire.classList.add('hidden');
+      }
+    }
+
+    function setTireVehicle(v) {
+      tireState.vehicle = v;
+      document.getElementById('tireVehSedan').className = v === 'sedan'
+        ? 'p-4 rounded-2xl border-2 border-[#DC2626] bg-[#DC2626]/10 text-left transition-all'
+        : 'p-4 rounded-2xl border border-theme surface-alt text-left hover:border-[#DC2626] transition-all';
+      document.getElementById('tireVehSuv').className = v === 'suv'
+        ? 'p-4 rounded-2xl border-2 border-[#DC2626] bg-[#DC2626]/10 text-left transition-all'
+        : 'p-4 rounded-2xl border border-theme surface-alt text-left hover:border-[#DC2626] transition-all';
+      calculateTirePrice();
+    }
+
+    function setTireRadius(r) {
+      tireState.radius = r;
+      document.querySelectorAll('.radius-btn').forEach(b => {
+        b.className = 'radius-btn py-3.5 px-3 rounded-xl border border-theme surface-alt font-mono font-bold text-sm text-main hover:border-[#DC2626] transition-all';
+      });
+      const active = document.getElementById('rad_' + r);
+      if (active) active.className = 'radius-btn py-3.5 px-3 rounded-xl border-2 border-[#DC2626] bg-[#DC2626]/10 font-mono font-bold text-sm text-main transition-all';
+      calculateTirePrice();
+    }
+
+    function calculateTirePrice() {
+      const mult = tireState.vehicle === 'suv' ? 1.2 : 1.0;
+      const complex = Math.round(tireBaseComplex[tireState.radius] * mult);
+      document.getElementById('tireComplexPriceTag').textContent = formatRub(complex);
+
+      let total = 0;
+      const list = [];
+      if (document.getElementById('tireComplexToggle').checked) {
+        total += complex;
+        list.push('Комплексная переобувка (4 колеса)');
+      }
+      document.querySelectorAll('.tire-extra:checked').forEach(cb => {
+        total += Number(cb.dataset.price);
+        list.push(cb.dataset.name);
+      });
+
+      const vLabel = tireState.vehicle === 'suv' ? 'Кроссовер/Джип' : 'Легковой';
+      const summary = `${vLabel} • ${tireState.radius}` + (list.length ? ` • ${list.join(', ')}` : ' • Выберите работы');
+      document.getElementById('tireSummaryText').textContent = summary;
+      document.getElementById('tireTotalDisplay').textContent = formatRub(total);
+      return { total, summary };
+    }
+
+    function setServiceClass(cls) {
+      serviceState.vehicleClass = cls;
+      document.querySelectorAll('.srv-class-btn').forEach(b => {
+        b.className = 'srv-class-btn p-3.5 rounded-xl border border-theme surface-alt hover:border-[#DC2626] text-left transition-all';
+      });
+      const active = document.getElementById('srvClass_' + cls);
+      if (active) active.className = 'srv-class-btn p-3.5 rounded-xl border-2 border-[#DC2626] bg-[#DC2626]/10 text-left transition-all';
+      calculateServicePrice();
+    }
+
+    function calculateServicePrice() {
+      const { mult, label } = srvMults[serviceState.vehicleClass];
+      document.querySelectorAll('.srv-price-tag').forEach(el => {
+        el.textContent = formatRub(Number(el.dataset.base) * mult);
+      });
+      let total = 0;
+      const list = [];
+      document.querySelectorAll('.srv-item:checked').forEach(cb => {
+        total += Math.round(Number(cb.dataset.base) * mult);
+        list.push(cb.dataset.name);
+      });
+      const summary = `${label}` + (list.length ? ` • ${list.join(', ')}` : ' • Выберите работы');
+      document.getElementById('serviceSummaryText').textContent = summary;
+      document.getElementById('serviceTotalDisplay').textContent = formatRub(total);
+      return { total, summary };
+    }
+
+    // ---------- 3. AUTO PARTS CATALOG ----------
+    const partsData = [
+      {
+        id: 'p1', name: 'Масло Shell Helix Ultra 5W-40 4л', category: 'Масла и жидкости',
+        oem: '550046361', compat: 'Бензин/Дизель, A3/B4, VW 502.00', inStock: true, price: 4290,
+        img: 'https://images.unsplash.com/photo-1635784063388-1ff609e31d7b?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'p2', name: 'Колодки передние Brembo', category: 'Тормоза',
+        oem: 'P 30 056', compat: 'Kia Rio III/IV, Hyundai Solaris I/II', inStock: true, price: 3450,
+        img: 'https://images.unsplash.com/photo-1615906655593-ad0386982a0f?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'p3', name: 'Фильтр масляный Mann-Filter', category: 'Фильтры',
+        oem: 'W 811/80', compat: 'Hyundai, Kia, Mitsubishi, Honda', inStock: true, price: 690,
+        img: 'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'p4', name: 'Стойка стабилизатора CTR', category: 'Ходовая',
+        oem: 'CLKK-34', compat: 'Kia Ceed, Cerato, Hyundai Elantra', inStock: true, price: 1180,
+        img: 'https://images.unsplash.com/photo-1625047509168-a7026f36de04?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'p5', name: 'Диск тормозной передний TRW', category: 'Тормоза',
+        oem: 'DF4464', compat: 'VW Polo Sedan, Skoda Rapid, Fabia', inStock: true, price: 4120,
+        img: 'https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'p6', name: 'Болты колёсные с секретками M12x1.5', category: 'Шины и крепёж',
+        oem: 'MCG-27179SU', compat: 'Литые диски, конус 60°, ключ', inStock: true, price: 2150,
+        img: 'https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'p7', name: 'Датчик давления шин TPMS 433 МГц', category: 'Шины и крепёж',
+        oem: '52933-D4100', compat: 'Kia Sportage, Optima, Tucson', inStock: false, price: 2950,
+        img: 'https://images.unsplash.com/photo-1578844251758-2f71da64c96f?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'p8', name: 'Фильтр воздушный Filtron', category: 'Фильтры',
+        oem: 'AP 183/3', compat: 'Lada Vesta, Renault Logan II', inStock: true, price: 540,
+        img: 'https://images.unsplash.com/photo-1504222490345-c075b6008014?auto=format&fit=crop&w=600&q=80'
+      },
+    ];
+
+    const categories = ['Все', 'Масла и жидкости', 'Тормоза', 'Фильтры', 'Шины и крепёж', 'Ходовая'];
+    let activeCategory = 'Все';
+
+    function renderCategoryPills() {
+      document.getElementById('categoryPills').innerHTML = categories.map(cat => {
+        const active = cat === activeCategory;
+        return `<button type="button" onclick="selectCategory('${cat}')" class="shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${active ? 'btn-accent shadow-sm' : 'surface-alt text-muted hover:text-main'}">${cat}</button>`;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderCategoryPills();
+      renderParts();
+    }
+
+    function renderParts() {
+      const q = document.getElementById('partsSearchInput').value.trim().toLowerCase();
+      const filtered = partsData.filter(p => {
+        const matchCat = activeCategory === 'Все' || p.category === activeCategory;
+        const matchQ = !q || p.name.toLowerCase().includes(q) || p.oem.toLowerCase().includes(q) || p.compat.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      const grid = document.getElementById('partsGrid');
+      const empty = document.getElementById('partsEmptyState');
+
+      if (!filtered.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(p => `
+        <div class="surface rounded-2xl overflow-hidden flex flex-col justify-between group hover:-translate-y-0.5 transition-all">
+          <div>
+            <div class="relative h-36 bg-slate-900 overflow-hidden">
+              <img src="${p.img}" alt="${p.name}" onerror="this.style.display='none'" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+              <span class="absolute top-2.5 left-2.5 font-mono text-[10px] font-bold px-2 py-0.5 rounded-md bg-black/70 text-white backdrop-blur-xs">OEM: ${p.oem}</span>
+              ${p.inStock
+                ? `<span class="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/90 text-white text-[10px] font-bold">● В наличии на складе</span>`
+                : `<span class="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-500/90 text-white text-[10px] font-bold">Под заказ 1 день</span>`
+              }
+            </div>
+            <div class="p-4">
+              <h3 class="text-sm font-extrabold text-main leading-snug">${p.name}</h3>
+              <p class="text-xs text-muted mt-1">${p.compat}</p>
+            </div>
+          </div>
+          <div class="px-4 pb-4 pt-3 border-t border-theme flex items-center justify-between gap-2">
+            <div class="font-mono text-lg font-black text-main">${formatRub(p.price)}</div>
+            <button type="button" onclick="addPartToCart('${p.id}')" class="px-3.5 py-2 rounded-xl btn-accent text-xs font-bold">В бронь</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ---------- 4. SLIDE-OUT CART DRAWER ----------
+    let cartItems = [];
+    let currentEstimate = null;
+
+    function updateCartBadge() {
+      document.getElementById('cartCountBadge').textContent = cartItems.length + (currentEstimate ? 1 : 0);
+    }
+
+    function addPartToCart(id) {
+      const item = partsData.find(p => p.id === id);
+      if (!item) return;
+      cartItems.push({ ...item, uid: Date.now() + Math.random() });
+      updateCartBadge();
+      showToast(`«${item.name}» добавлено в бронь`);
+    }
+
+    function bookWithEstimate(type) {
+      const res = type === 'tire' ? calculateTirePrice() : calculateServicePrice();
+      currentEstimate = {
+        title: type === 'tire' ? 'Расчёт: Шиномонтаж' : 'Расчёт: ТО и Ремонт',
+        summary: res.summary,
+        price: res.total,
+      };
+      updateCartBadge();
+      openCartDrawer();
+    }
+
+    function removeCartItem(uid) {
+      cartItems = cartItems.filter(i => i.uid !== uid);
+      updateCartBadge();
+      renderDrawerItems();
+    }
+
+    function removeEstimate() {
+      currentEstimate = null;
+      updateCartBadge();
+      renderDrawerItems();
+    }
+
+    function renderDrawerItems() {
+      const box = document.getElementById('drawerItemsList');
+      let html = '';
+      let total = 0;
+
+      if (currentEstimate) {
+        total += currentEstimate.price;
+        html += `
+          <div class="p-3.5 rounded-xl border-2 border-[#DC2626]/40 bg-[#DC2626]/10 flex items-start justify-between gap-3">
+            <div>
+              <div class="text-[11px] font-extrabold uppercase text-[#DC2626]">${currentEstimate.title}</div>
+              <div class="text-xs font-semibold text-main mt-0.5">${currentEstimate.summary}</div>
+              <div class="font-mono text-sm font-black text-main mt-1">${formatRub(currentEstimate.price)}</div>
+            </div>
+            <button type="button" onclick="removeEstimate()" class="text-muted hover:text-[#DC2626] font-bold p-1">✕</button>
+          </div>`;
+      }
+
+      cartItems.forEach(item => {
+        total += item.price;
+        html += `
+          <div class="p-3 rounded-xl surface-alt flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-main truncate">${item.name}</div>
+              <div class="font-mono text-[11px] text-muted">OEM: ${item.oem} • <strong class="text-main">${formatRub(item.price)}</strong></div>
+            </div>
+            <button type="button" onclick="removeCartItem(${item.uid})" class="text-muted hover:text-[#DC2626] font-bold p-1 shrink-0">✕</button>
+          </div>`;
+      });
+
+      if (!html) {
+        html = `<div class="p-5 rounded-xl surface-alt text-center text-xs text-muted">Корзина пока пуста. Добавьте запчасти или расчёт из калькулятора, либо просто оставьте заявку на осмотр.</div>`;
+      } else {
+        html += `
+          <div class="flex items-center justify-between pt-2">
+            <span class="text-xs font-bold uppercase text-subtle">Итого:</span>
+            <span class="font-mono text-xl font-black text-main">${formatRub(total)}</span>
+          </div>`;
+      }
+      box.innerHTML = html;
+    }
+
+    function openCartDrawer() {
+      document.getElementById('drawerFormView').classList.remove('hidden');
+      document.getElementById('drawerSuccessView').classList.add('hidden');
+      renderDrawerItems();
+      document.getElementById('cartDrawerOverlay').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCartDrawer(reset = false) {
+      document.getElementById('cartDrawerOverlay').classList.add('hidden');
+      document.body.style.overflow = '';
+      if (reset) {
+        cartItems = [];
+        currentEstimate = null;
+        document.getElementById('drawerBookingForm').reset();
+        updateCartBadge();
+      }
+    }
+
+    function submitDrawerOrder(e) {
+      e.preventDefault();
+      document.getElementById('drawerFormView').classList.add('hidden');
+      document.getElementById('drawerSuccessView').classList.remove('hidden');
+    }
+
+    // ---------- 5. QUICK CONTACT FORM ----------
+    function handleQuickBooking(e) {
+      e.preventDefault();
+      document.getElementById('quickContactForm').reset();
+      const box = document.getElementById('quickFormSuccess');
+      box.classList.remove('hidden');
+      setTimeout(() => box.classList.add('hidden'), 5000);
+    }
+
+    // ---------- 6. AI-MASTER 24/7 CHAT WIDGET ----------
+    function toggleChatWidget() {
+      document.getElementById('chatWindow').classList.toggle('hidden');
+    }
+    function openChatWidget() {
+      document.getElementById('chatWindow').classList.remove('hidden');
+    }
+
+    function appendChatMsg(html, sender = 'bot') {
+      const box = document.getElementById('chatMessages');
+      const wrap = document.createElement('div');
+      wrap.className = sender === 'user' ? 'flex flex-col items-end' : 'flex flex-col items-start';
+      const bubble = document.createElement('div');
+      bubble.className = sender === 'user'
+        ? 'btn-accent rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-sm max-w-[85%] shadow-sm'
+        : 'surface rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-sm text-main max-w-[88%] leading-relaxed';
+      bubble.innerHTML = html;
+      wrap.appendChild(bubble);
+      box.appendChild(wrap);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function getAiReply(text) {
+      const q = text.toLowerCase();
+
+      // Detect phone number submission
+      if (/\d{7,}/.test(text.replace(/[\s\-\(\)\+]/g, ''))) {
+        return `✅ Отлично! Ваша заявка и номер телефона мгновенно переданы мастеру-приёмщику в <b>Telegram и MAX</b>. Подтвердим свободное окно в течение 3 минут!`;
+      }
+
+      if (q.includes('переобут') || q.includes('r16') || q.includes('шиномонтаж')) {
+        return `Комплексная переобувка 4 колёс <b>R15–R16</b>: легковой — <b>2 400 ₽</b>, кроссовер — <b>2 880 ₽</b> (снятие, монтаж, балансировка, грузики).<br><br>На какое время удобно записаться? Напишите ваш номер телефона — закреплю за вами подъёмник.`;
+      }
+
+      if (q.includes('бьёт') || q.includes('руль') || q.includes('вибрац') || q.includes('баланс')) {
+        return `Биение руля на скорости чаще всего связано с дисбалансом колёс (балансировка <b>350 ₽/колесо</b>) или кривизной тормозных дисков.<br><br>Можем проверить сегодня на станке за 15 минут. Какой у вас автомобиль и радиус колёс?`;
+      }
+
+      if (q.includes('колодк') || q.includes('kia') || q.includes('rio') || q.includes('vin') || q.includes('запчаст')) {
+        return `Проверил склад 1С: передние колодки <b>Brembo (OEM: P 30 056)</b> на Kia Rio есть <b>в наличии — 3 450 ₽</b>. Замена на подъёмнике — <b>2 000 ₽</b>.<br><br>Пришлите год авто или <b>VIN</b> для 100% проверки, или оставьте телефон для брони.`;
+      }
+
+      if (q.includes('масл') || q.includes('то') || q.includes('запис')) {
+        return `Замена масла ДВС и фильтров — <b>1 500 ₽</b> (работа). Масло Shell Helix Ultra 5W-40 4л в наличии за <b>4 290 ₽</b>.<br><br>Есть свободное окно сегодня в <b>17:00</b> и завтра утром. Оставьте номер телефона — отправлю запись мастеру в Telegram / MAX.`;
+      }
+
+      return `Принял! Чтобы назвать точную цену и проверить склад, подскажите <b>марку, модель и год авто</b> (или радиус колёс).<br><br>Если хотите сразу записаться — просто напишите ваш номер телефона.`;
+    }
+
+    function sendQuickReply(text) {
+      appendChatMsg(text, 'user');
+      setTimeout(() => appendChatMsg(getAiReply(text), 'bot'), 420);
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const inp = document.getElementById('chatInput');
+      const val = inp.value.trim();
+      if (!val) return;
+      inp.value = '';
+      sendQuickReply(val);
+    }
+
+    // ---------- INIT ----------
+    window.addEventListener('DOMContentLoaded', () => {
+      calculateTirePrice();
+      calculateServicePrice();
+      renderCategoryPills();
+      renderParts();
+      updateCartBadge();
+    });
+  </script>
+</body>
+</html>
